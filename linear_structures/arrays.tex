@@ -1,0 +1,246 @@
+\section{Tableaux} \label{sec:arrays}
+
+%\paragraph{Gestion difficile de la mémoire} Au débuts de l'informatique, l'allocation de la mémoire pour un programme se faisait à la main : On indiquait au processeur combien de cases mémoire l'on avait besoin et il nous les donnais (ou pas, causant un arrêt prématuré du programme). Le programmeur devait alors \textit{tout} savoir sur son code : la taille de chaque variable, leurs types, quand elle avait été mémorisée par le processeur, \textit{et.c. ...}
+
+%\paragraph{Un outil pour s'organiser} Les calculs à base de matrices et/ou de vecteurs seraient donc désordonnés et très compliqués avec trop de valeurs stockées dans des variables différentes sans \textit{structure de données}. Les \textit{tableaux} répondent à cette problématique en rassemblant toutes ces valeurs dans une même \textit{variable}.
+
+%\paragraph{Simple mais efficace} Les \textit{tableaux} n'ont que 3 propriétés : \begin{itemize} \item une \textbf{taille} (connue à la compilation et donc fixe (\textbf{\textit{.length()}})) 	\item une méthode pour \textbf{consulter} ses valeurs (\textbf{\textit{.get(i)}}) \item une autre pour les \textbf{modifier} (\textbf{\textit{.set(i, v)}}) \end{itemize} Ces différentes propriétés suffisent à \textit{tout} faire, cependant, ce n'est pas forcément idéal, par exemple, la longueur fixe peut ne pas correspondre à nos besoins.
+
+\subsection{Principe}
+
+Contrairement à une \textit{liste}, les tableaux possèdent une taille \textbf{fixe} ; On ne peut \textbf{pas les rallonger}, \textbf{ni les raccourcir} , toutes les cellules sont créées à l'avance et contiennent la même valeur à la création.
+
+\paragraph{Opérations} \begin{itemize}
+	\item \textbf{Tableau(n, val\_init)} ($O(1)$) Crée un tableau de taille \textit{n} avec toutes les cases valant \textit{val\_init} ;
+	\item \textbf{monTableau.get(i)} ($O(1)$) Renvoie la valeur stockée à l'indice \textit{i} ;
+	\item \textbf{monTableau.set(i, v)} ($O(1)$) Mets la valeur stockée à l'indice \textit{i} à \textit{v}
+\end{itemize}
+
+\begin{figure}[h]
+	\begin{tikzpicture}[
+		every rectangle node/.style={minimum height = 1.5em, minimum width = 1.5em}
+		]
+		
+		\draw (0, 0) node (begin) {} ;
+		
+		\begin{scope}[name prefix=tab1-]
+		\draw[->]
+			node[rectangle, draw, right=1.5cm of begin] (i0) { 0 }
+			node[rectangle, draw, right=0.1em of i0] (i1) { 0 }
+			node[rectangle, draw, right=0.1em of i1] (i2) { 0 }
+			node[rectangle, draw, right=0.1em of i2] (i3) { 0 }
+			node[rectangle, draw, right=0.1em of i3] (i4) { 0 }
+			node[rectangle, draw, right=0.1em of i4] (i5) { 0 }
+			node[rectangle, draw, right=0.1em of i5] (i6) { 0 }
+			node[rectangle, draw, right=0.1em of i6] (i7) { 0 }
+		
+			node[rectangle, draw, double, fit=(i0)(i1)(i2)(i3)(i4)(i5)(i6)(i7)] (tab) {}
+			child {
+				node[circle, draw, double] () {0}
+				edge from parent node[midway, left, draw=none, font=\tiny\ttfamily] () {.get(0)}
+			}
+			child {
+				node[circle, draw, double] () {0}
+				edge from parent node[midway, right, draw=none, font=\tiny\ttfamily] () {.get(1)}
+			}
+			(begin) -> (tab) node[midway, above, font=\tiny\ttfamily] () {Array(8, 0)}
+		;
+		\end{scope}
+		
+		\begin{scope}[name prefix=tab2-]
+		\draw
+			node[rectangle, draw, right=1.5cm of tab1-tab] (i0) { 0 }
+			node[rectangle, draw, right=0.1em of i0] (i1) { 5 }
+			node[rectangle, draw, right=0.1em of i1] (i2) { 0 }
+			node[rectangle, draw, right=0.1em of i2] (i3) { 0 }
+			node[rectangle, draw, right=0.1em of i3] (i4) { 0 }
+			node[rectangle, draw, right=0.1em of i4] (i5) { 0 }
+			node[rectangle, draw, right=0.1em of i5] (i6) { 0 }
+			node[rectangle, draw, right=0.1em of i6] (i7) { 0 }
+			
+			node[rectangle, draw, double, fit=(i0)(i1)(i2)(i3)(i4)(i5)(i6)(i7)] (tab) {}
+			child {
+				node[circle, draw, double] () {0}
+				edge from parent node[midway, left, draw=none, font=\tiny\ttfamily] () {.get(0)}
+			}
+			child {
+				node[circle, draw, double] () {5}
+				edge from parent node[midway, right, draw=none, font=\tiny\ttfamily] () {.get(1)}
+			}
+		;
+		\draw[->] 
+		(tab1-tab) -> (tab) node[midway, above, font=\tiny\ttfamily] () {.set(1, 5)};
+		\end{scope}
+	\end{tikzpicture}
+	\begin{tikzpicture}[
+		every rectangle node/.style={minimum height = 1.5em, minimum width = 1.5em},
+		every circle node/.style={minimum height = 2em},
+		]
+		
+		\draw (0, 0) node (begin) {} ;
+		
+		\begin{scope}[name prefix=tab1-]
+		\draw
+			node[rectangle, draw, right=1.5cm of begin] (i0) { 5 }
+			node[rectangle, draw, right=0.1em of i0] (i1) { 8 }
+			node[rectangle, draw, right=0.1em of i1] (i2) { 0 }
+			node[rectangle, draw, right=0.1em of i2] (i3) { 6 }
+			node[rectangle, draw, right=0.1em of i3] (i4) { "b" }
+			node[rectangle, draw, right=0.1em of i4] (i5) { 0 }
+			node[rectangle, draw, right=0.1em of i5] (i6) { 0 }
+			node[rectangle, draw, right=0.1em of i6] (i7) { "a" }
+			
+			node[rectangle, draw, double, fit=(i0)(i1)(i2)(i3)(i4)(i5)(i6)(i7)] (tab) {}
+			child {
+				node[circle, draw, double] () {}
+				edge from parent node[midway, left, draw=none, font=\tiny\ttfamily] () {.get(0)}
+			}
+			child {
+				node[circle, draw, double] () {}
+				edge from parent node[midway, right, draw=none, font=\tiny\ttfamily] () {.get(3)}
+			}
+		;
+		\draw[->, dashed] (begin) -- (tab) ;
+		\end{scope}
+		
+		\begin{scope}[name prefix=tab2-]
+			\draw
+			node[rectangle, draw, right=1.5cm of tab1-tab] (i0) {  }
+			node[rectangle, draw, right=0.1em of i0] (i1) {  }
+			node[rectangle, draw, right=0.1em of i1] (i2) {  }
+			node[rectangle, draw, right=0.1em of i2] (i3) {  }
+			node[rectangle, draw, right=0.1em of i3] (i4) {  }
+			node[rectangle, draw, right=0.1em of i4] (i5) {  }
+			node[rectangle, draw, right=0.1em of i5] (i6) {  }
+			node[rectangle, draw, right=0.1em of i6] (i7) {  }
+			
+			node[rectangle, draw, double, fit=(i0)(i1)(i2)(i3)(i4)(i5)(i6)(i7)] (tab) {}
+			child {
+				node[circle, draw, double] () {}
+				edge from parent node[midway, left, draw=none, font=\tiny\ttfamily] () {.get(0)}
+			}
+			child {
+				node[circle, draw, double] () {}
+				edge from parent node[midway, right, draw=none, font=\tiny\ttfamily] () {.get(3)}
+			}
+			;
+			\draw[->] 
+			(tab1-tab) -> (tab) node[midway, above, font=\tiny\ttfamily] () {.set(3, "v")};
+		\end{scope}
+%		
+%		\begin{scope}[name prefix=tab3-]
+%		\draw
+%		node[rectangle, draw, right=1.5cm of tab2-tab] (i0) {  }
+%		node[rectangle, draw, right=0.1em of i0] (i1) {  }
+%		node[rectangle, draw, right=0.1em of i1] (i2) {  }
+%		node[rectangle, draw, right=0.1em of i2] (i3) {  }
+%		node[rectangle, draw, right=0.1em of i3] (i4) {  }
+%		node[rectangle, draw, right=0.1em of i4] (i5) {  }
+%		node[rectangle, draw, right=0.1em of i5] (i6) {  }
+%		node[rectangle, draw, right=0.1em of i6] (i7) {  }
+%		
+%		node[rectangle, draw, double, fit=(i0)(i1)(i2)(i3)(i4)(i5)(i6)(i7)] (tab) {}
+%		child {
+%			node[circle, draw, double] () {}
+%			edge from parent node[midway, left, draw=none, font=\tiny\ttfamily] () {.get(0)}
+%		}
+%		child {
+%			node[circle, draw, double] () {}
+%			edge from parent node[midway, right, draw=none, font=\tiny\ttfamily] () {.get(3)}
+%		}
+%		;
+%		\draw[->] 
+%		(tab2-tab) -> (tab) node[midway, above, font=\tiny\ttfamily] () {};
+%		\end{scope}
+	\end{tikzpicture}
+	\caption{Construction et manipulation d'un tableau}
+\end{figure}
+
+%\paragraph{Exemple}\begin{verbatim}
+%monTableau = Tab(4, "")	                 # ["",  "",  "",  ""]
+%monTableau.set(1, "a")                   # ["", "a",  "",  ""]
+%monTableau.set(2, "b")                   # ["", "a", "b",  ""]
+%monTableau.set(3, "c")                   # ["", "a", "b", "c"]
+%monTableau.get(2)                        # >>> "b"
+%monTableau == ["", "a", "b", "c"]        # >>> True
+%\end{verbatim}
+
+%\paragraph{Abstraction} Le type tableau n'a besoin que de 3 méthodes :
+%\begin{table}[h]
+%	\centering
+%	\begin{tabular}{| l | c | r |}
+%		\hline
+%		Instruction & Description & En Python\\
+%		\hline
+%		tab = Tab(n, v) & Crée un tableau de taille \textit{n} avec toutes les cases initialisées à \textit{v} & tab = [v] * n\\
+%		tab.get(i) & Renvoie la valeur de la cellule à la position \textit{i} du tableau & \\
+%		tab.set(i, v) & Mets la valeur de la cellule à la position \textit{i} à la valeur \textit{v} & \\
+%		\hline
+%	\end{tabular}
+%	\caption{Méthodes de base sur les tableaux}
+%	\label{tab:array}
+%\end{table}
+%\begin{itemize}\item[monTableau = Tableau(longueur, defaut)] Un constructeur prenant la valeur par défaut des cellules et un entier décrivant le nombre de cellules du tableau\item[monTableau.get(self, i)] Une méthode pour accéder à une valeur du tableau\item[monTableau.set(self, i, v)] Une méthode pour changer le contenu d'une cellule\end{itemize}
+
+%\paragraph{Remarque} D'autres méthodes existent en réalité, mais toutes sont construites à partir des 3 décrites dans le tableau ci-dessus.
+
+\clearpage
+\subsection{Exercices}
+
+\subsubsection*{Compréhension}
+
+\paragraph{} Compléter les trous dans les commentaires et le code suivant.
+\begin{lstlisting}[language=Python]
+Tableau(10, 1)                             # >>>
+Tableau(1, ":)")                           # >>>
+tab = Tableau(5, 0)                        # [    ,     ,    ,    ,    ]
+tab.get(1)                                 # >>>
+tab.set(0, "h")                            # [    ,     ,    ,    ,    ]
+tab.set(1, "e")                            # [    ,     ,    ,    ,    ]
+tab.get(1)                                 # [    ,     ,    ,    ,    ]
+tab.set(-1,"-1 n'est pas un indice valide")# 
+tab.set(5, "5 non plus...")                # IndexError
+tab.set(2,    )                            # [ "h",  "e", "l",  0 ,  0 ]
+tab.set( , "o")                            # [ "h",  "e", "l",  0 , "o"]
+tab.set(3,    )                            # [ "h",  "e", "l", "l", "o"]
+\end{lstlisting}
+
+\paragraph{Calcul de longueur} Peut-on calculer la longueur d'un tableau ? En as-ton besoin ?
+\paragraph{}
+
+\subsubsection*{Somme des entiers}  Écrire une fonction Python, qui à partir d'un tableau d'entiers et de sa taille, calcule la somme de son contenu. Quelles sont leurs complexités ?
+\paragraph{Version récursive}
+%\begin{verbatim}
+%def somme_tableau(p_tableau: Tableau, p_taille_tableau: int) -> int:
+%	if i == 0:
+%		return p_tableau.get(p_taille_tableau)
+%	else:
+%		return p_tableau.get(p_taille_tableau) + somme_tableau(p_tableau, p_taille_tableau -1)
+%\end{verbatim}
+\begin{verbatim}
+def somme_tableau(p_tableau: Tableau, p_taille_tableau: int) -> int:
+
+
+
+
+\end{verbatim}
+
+\paragraph{Verison itérative}
+%\begin{verbatim}
+%def somme_tableau(p_tableau: Tableau, p_taille_tableau: int) -> int:
+%	somme = 0
+%	for i_index in range(0, p_taille_tableau):
+%		somme += p_tableau.get(i_index)
+%	return somme
+%\end{verbatim}
+\begin{verbatim}
+def somme_tableau(p_tableau: Tableau, p_taille_tableau: int) -> int:
+
+
+
+
+\end{verbatim}
+
+%\paragraph{Illustration} Décrire l'état de la structure après les instructions suivantes :
+
+

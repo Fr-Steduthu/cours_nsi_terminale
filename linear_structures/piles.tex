@@ -1,0 +1,310 @@
+\section{Piles}
+
+\subsection{Principe} La \textbf{pile vide} est \textit{la} pile à partir de laquelle \textit{toutes} les autres \textit{piles} sont construites. Pour créer d'autres piles, on \textit{ajoute} un nouvel élément \textbf{à la fin} d'une pile existante.
+
+Les piles se caractérisent par 3 méthodes principales définissant leur comportement :\begin{itemize}
+    \item \textbf{Pile()} (\textit{Temps constant}) Crée une pile vide.
+    \item \textbf{maPile.empiler(v)}  (\textit{Temps constant}) Ajoute la valeur \textit{v} en haut de la pile.
+    \item \textbf{maPile.depiler()} (\textit{Temps constant}) Supprime et renvoie la valeur en haut de la pile.
+\end{itemize}
+
+\paragraph{Last In, First Out} (LIFO) Dans une pile, le dernier élément ajouté (\textit{last in}) est aussi le premier supprimé (\textit{last out}) ; les éléments sont supprimés dans l'ordre inverse de leur arrivée.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+every rectangle node/.style={minimum height = 1em, minimum width = 1em},
+every circle node/.style={minimum height = 1em, minimum width = 1em}
+]
+\draw node[] (begin) {} ;
+
+\begin{scope}[name prefix=stack1-]
+\draw
+(0, 0) node[rectangle, draw, double, minimum height = 4em, minimum width = 4em, right=3em of begin] (stack) { }
+;
+\draw[->] (begin) -- (stack) node[midway, below, font=\tiny\ttfamily] () {Pile()};
+\end{scope}
+
+\begin{scope}[name prefix=stack2-]
+\draw
+node[rectangle, draw, double, right=4em of stack1-stack] (stack) {}
+node[rectangle, draw, above=0.5em of stack] (i0) { 4 }
+;
+\draw[->] (stack1-stack) -> (stack) node [midway, below, font=\tiny\ttfamily] () {.empiler(4)};
+\end{scope}
+
+\begin{scope}[name prefix=stack3-]
+\draw
+node[rectangle, draw, right=4em of stack2-stack] (i0) { 4 }
+node[rectangle, draw, above=0.5em of i0] (i1) { 3 }
+
+node[rectangle, draw, double, fit=(i0)] (stack) {}
+;
+\draw[->] (stack2-stack) -> (stack) node [midway, below, font=\tiny\ttfamily] () {.empiler(3)};
+\end{scope}
+
+\begin{scope}[name prefix=stack4-]
+\draw
+node[rectangle, draw, right=4em of stack3-i0] (i0) { 4 }
+node[rectangle, draw, above=0.1em of i0] (i1) { 3 }
+node[rectangle, draw, above=0.5em of i1] (i2) { 2 }
+
+node[rectangle, draw, double, fit=(i0)(i1)] (stack) {}
+;
+\draw[->] (stack3-stack) -> (stack) node [midway, below, font=\tiny\ttfamily] () {.empiler(2)};
+\end{scope}
+
+\begin{scope}[name prefix=stack5-]
+\draw
+node[rectangle, draw, right=4em of stack4-i0] (i0) { 4 }
+node[rectangle, draw, above=0.1em of i0] (i1) { 3 }
+node[rectangle, draw, above=0.1em of i1] (i2) { 2 }
+node[rectangle, draw, above=0.5em of i2] (i3) { 1 }
+
+node[rectangle, draw, double, fit=(i0)(i1)(i2)] (stack) {}
+;
+\draw[->] (stack4-stack) -> (stack) node [midway, below, font=\tiny\ttfamily] () {.empiler(1)};
+\end{scope}
+
+\begin{scope}[name prefix=stack6-]
+\draw
+node[rectangle, draw, right=4em of stack5-i0] (i0) { 4 }
+node[rectangle, draw, above=0.1em of i0] (i1) { 3 }
+node[rectangle, draw, above=0.1em of i1] (i2) { 2 }
+node[rectangle, draw, above=0.1em of i2] (i3) { 1 }
+node[rectangle, draw, above=0.5em of i3] (i4) { 0 }
+
+node[rectangle, draw, double, fit=(i0)(i1)(i2)(i3)] (stack) {}
+;
+\draw[->] (stack5-stack) -> (stack) node [midway, below, font=\tiny\ttfamily] () {.empiler(0)};
+\end{scope}
+
+\begin{scope}[name prefix=stack7-]
+\draw
+node[rectangle, draw, right=4em of stack6-i0] (i0) { 4 }
+node[rectangle, draw, above=0.1em of i0] (i1) { 3 }
+node[rectangle, draw, above=0.1em of i1] (i2) { 2 }
+node[rectangle, draw, above=0.5em of i2] (i3) { 1 }
+
+node[rectangle, draw, double, fit=(i0)(i1)(i2)] (stack) {}
+;
+\draw[->] (stack6-stack) -> (stack) node [midway, below, font=\tiny\ttfamily] () {.depiler()};
+\end{scope}
+\begin{scope}[name prefix=stack8-]
+\draw
+node[rectangle, draw, right=4em of stack7-i0] (i0) { 4 }
+node[rectangle, draw, above=0.1em of i0] (i1) { 3 }
+node[rectangle, draw, above=0.1em of i1] (i2) { 2 }
+node[rectangle, draw, above=0.1em of i2] (i3) { 1 }
+node[rectangle, draw, above=0.5em of i3] (i4) { "" }
+
+node[rectangle, draw, double, fit=(i0)(i1)(i2)(i3)] (stack) {}
+;
+\draw[->] (stack7-stack) -> (stack) node [midway, below, font=\tiny\ttfamily] () {.empiler("")};
+\end{scope}
+\end{tikzpicture}
+\begin{tikzpicture}[
+every rectangle node/.style={minimum height = 1em, minimum width = 1em},
+every circle node/.style={minimum height = 1em, minimum width = 1em}
+]
+\draw node[] (begin) {} ;
+
+\begin{scope}[name prefix=stack1-]
+\draw
+(0, 0) node[rectangle, draw, double, minimum height = 4em, minimum width = 4em, right=3em of begin] (stack) { }
+;
+\draw[->] (begin) -- (stack) node[midway, below, font=\tiny\ttfamily] () {Pile()};
+\end{scope}
+
+\begin{scope}[name prefix=stack2-]
+\draw
+node[rectangle, draw, double, right=3.5em of stack1-stack] (stack) {}
+node[rectangle, draw, above=0.5em of stack] (i0) {  }
+;
+\draw[->] (stack1-stack) -> (stack) node [midway, below, font=\tiny\ttfamily] () {.empiler(   )};
+\end{scope}
+
+\begin{scope}[name prefix=stack3-]
+\draw
+node[rectangle, draw, right=4em of stack2-stack] (i0) {   }
+node[rectangle, draw, above=0.5em of i0] (i1) {   }
+
+node[rectangle, draw, double, fit=(i0)] (stack) {}
+;
+\draw[->] (stack2-stack) -> (stack) node [midway, below, font=\tiny\ttfamily] () {.empiler(  )};
+\end{scope}
+
+\begin{scope}[name prefix=stack4-]
+\draw
+node[rectangle, draw, right=4em of stack3-i0] (i0) {   }
+node[rectangle, draw, above=0.1em of i0] (i1) {   }
+node[rectangle, draw, above=0.5em of i1] (i2) {   }
+
+node[rectangle, draw, double, fit=(i0)(i1)] (stack) {}
+;
+\draw[->] (stack3-stack) -> (stack) node [midway, below, font=\tiny\ttfamily] () {.empiler(  )};
+\end{scope}
+
+\begin{scope}[name prefix=stack5-]
+\draw
+node[rectangle, draw, right=4em of stack4-i0] (i0) {   }
+node[rectangle, draw, above=0.1em of i0] (i1) {   }
+node[rectangle, draw, above=0.1em of i1] (i2) {   }
+node[rectangle, draw, above=0.5em of i2] (i3) {   }
+
+node[rectangle, draw, double, fit=(i0)(i1)(i2)] (stack) {}
+;
+\draw[->] (stack4-stack) -> (stack) node [midway, below, font=\tiny\ttfamily] () {.empiler(  )};
+\end{scope}
+
+\begin{scope}[name prefix=stack6-]
+\draw
+node[rectangle, draw, right=4em of stack5-i0] (i0) {   }
+node[rectangle, draw, above=0.1em of i0] (i1) {   }
+node[rectangle, draw, above=0.1em of i1] (i2) {   }
+node[rectangle, draw, above=0.1em of i2] (i3) {   }
+node[rectangle, draw, above=0.5em of i3] (i4) { 8 }
+
+node[rectangle, draw, double, fit=(i0)(i1)(i2)(i3)] (stack) {}
+;
+\draw[->] (stack5-stack) -> (stack) node [midway, below, font=\tiny\ttfamily] () {.empiler(  )};
+\end{scope}
+
+\begin{scope}[name prefix=stack7-]
+\draw
+node[rectangle, draw, right=4em of stack6-i0] (i0) {   }
+node[rectangle, draw, above=0.1em of i0] (i1) {   }
+node[rectangle, draw, above=0.1em of i1] (i2) {   }
+node[rectangle, draw, above=0.5em of i2] (i3) {   }
+
+node[rectangle, draw, double, fit=(i0)(i1)(i2)] (stack) {}
+;
+\draw[->] (stack6-stack) -> (stack) node [midway, below, font=\tiny\ttfamily] () {.depiler()};
+\end{scope}
+\begin{scope}[name prefix=stack8-]
+\draw
+node[rectangle, draw, right=4em of stack7-i0] (i0) { 2 }
+node[rectangle, draw, above=0.1em of i0] (i1) { 3 }
+node[rectangle, draw, above=0.1em of i1] (i2) { 7 }
+node[rectangle, draw, above=0.1em of i2] (i3) { 0 }
+node[rectangle, draw, above=0.5em of i3] (i4) { 1 }
+
+node[rectangle, draw, double, fit=(i0)(i1)(i2)(i3)] (stack) {}
+;
+\draw[->] (stack7-stack) -> (stack) node [midway, below, font=\tiny\ttfamily] () {.empiler(  )};
+\end{scope}
+\end{tikzpicture}
+\caption{Structure de Pile avec la tête de pile mise en avant}
+\end{figure}
+
+\subsection{Méthodes}
+
+\paragraph{}En théorie, le type pile n'a besoin que de quelques méthodes :
+\begin{table}[h]
+\centering
+\begin{tabular}{| c | l | c |}
+\hline
+	Nom & Instruction & Description\\
+\hline
+	Constructeur & pi = Pile() & Renvoie la pile vide\\
+	Prédicat vide & pi.est\_vide() & Renvoie si la pile est vide ou non\\
+\hline
+	Empilement & pi.empiler(v) & Ajoute \textit{v} au début de la pile\\
+	Dépilement & pi.depiler() & Supprime et renvoie le premier élément de la pile\\
+\hline
+\end{tabular}
+\caption{Liste des méthodes des piles et leurs comportements}
+\end{table}
+
+\clearpage
+\subsection{Exercices}
+
+\subsubsection*{Construction} Créer et remplir une pile de longueur 6. Combien d'instructions doit-on faire ? Quel est la complexité du code que vous avez écrit ? Quelle complexité pour une pile de longueur $n$ ?
+
+\paragraph{}
+
+%\subsubsection*{Calcul de longueur} Écrire une fonction \textit{longueur\_pile} qui calcule la longueur d'une pile. Quelle est sa complexité ?
+%\begin{verbatim}
+%def longueur_pile(p_pile: Pile) -> int:
+%	if p_pile == Pile():
+%		return 0
+%	else:
+%		v = pile.depiler(p_pile)
+%		l = longueur_pile(p_pile)
+%		p_pile.empiler(v)
+%		return l
+%\end{verbatim}
+%\begin{verbatim}
+%def longueur_pile(p_pile: Pile) -> int:
+%
+%
+%
+%
+%
+%
+%
+%\end{verbatim}
+
+\subsubsection*{Inversion de pile} Écrire une fonction Python \textbf{itérative} qui renvoie une pile inversée. Quelle est sa complexité ?
+%\begin{verbatim}
+%def inversion_pile(p_pile: Pile) -> Pile:
+%	r_pile = Pile()
+%	while not p_pile.est_vide():
+%		r_pile.empiler(p_pile.depiler())
+%	return r_pile
+%\end{verbatim}
+\begin{verbatim}
+def inversion_pile(p_pile: Pile) -> Pile:
+
+
+
+
+\end{verbatim}
+
+\subsubsection*{Recherche d'un élément par indice}Écrire une fonction \textit{valeur\_pile} qui prends en entrée une \textit{pile} et un \textit{indice} et renvoie la valeur à l'indice \textit{p\_indice} de la pile. Quelle est sa complexité ?
+%\begin{verbatim}
+%def valeur_pile(p_pile: Pile, p_indice: int):
+%    if p_indice <= 0:
+%        v = p_pile.depiler()
+%        p_pile.emplier(v)
+%        return v
+%    else:
+%        v = p_pile.depiler()
+%        r = valeur_pile(p_pile, p_indice -1)
+%        p_pile.empiler(v)
+%        return r
+%\end{verbatim}
+\begin{verbatim}
+def valeur_pile(p_pile: Pile, p_indice: int) -> Any:
+
+
+
+
+
+
+
+
+
+\end{verbatim}
+
+%\paragraph{Exemple}
+
+%\paragraph{Abstraction} Le type tableau n'a besoin que de 3 méthodes :
+%\begin{table}[h]
+%	\centering
+%	\begin{tabular}{| c | l | c |}
+%		\hline
+%		Nom & Instruction & Description\\
+%		\hline
+%		Constructeur & pi = Stack() & Renvoie la pile vide\\
+%		Prédicat vide & pi.is\_empty() & Renvoie si la pile est vide \\
+%		\hline
+%		Empilement & pi.stack(v) & Ajoute \textit{v} en haut de la pile\\
+%		Dépilement & pi.depile() & Supprime et renvoie le premier élément de la pile\\
+%		\hline
+%	\end{tabular}
+%	\caption{Méthodes de base sur les piles}
+%	\label{tab:stack}
+%\end{table}
+
+%\paragraph{Complexité}

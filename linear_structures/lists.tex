@@ -1,0 +1,348 @@
+\section{Listes} \label{sec:lists}
+
+%\paragraph{Principe} La \textbf{liste vide} est \textit{la} liste à partir de laquelle \textit{toutes} les autres sont construites. Pour créer d'autres listes, on \textit{ajoute} de nouvelles cellules à la liste vide.
+
+%\paragraph{Remarque} En soi, une liste est une chaîne de valeurs. Elle est composée de \textbf{maillons} et est \textbf{extensible} en insérant des maillons au début ou à la fin de la liste.
+
+\subsection{Rappels}
+
+On connais les instructions suivantes :
+\begin{itemize}
+	\item \textbf{Liste()} ($O(1)$) Création d'une liste vide
+	\item \textbf{maListe.est\_vide()} ($O(1)$) Renvoie \textit{True} si la liste est vide, \textit{False} sinon
+	\item \textbf{maListe.ajouter(i, v)} ($O(i)$) Ajout de l'élément \textit{v} à l'indice \textit{i}
+	\item \textbf{maListe.retirer(i)} ($O(i)$) Suppression de l'élément à l'indice \textit{i}
+	\item \textbf{maListe.valeur(i)} ($O(i)$) Accès à l'élément à l'indice \textit{i}
+	\item \textbf{maListe.modifier(i, v)} ($O(i)$) Modification de l'élément à l'indice \textit{i}
+\end{itemize}
+
+%\begin{figure}[h]%{5cm}
+%	\centering
+%	\begin{tikzpicture}[
+%		%every rectangle node/.style= {draw},
+%		nodebox/.style = {draw, align = center},
+%		%node distance = 2.2cm
+%		every rectangle node/.style={minimum height = 1em, minimum width = 1em},
+%		level 1/.style = {sibling distance = 4cm, level distance=3cm},
+%		level 2/.style = {sibling distance = 4cm, level distance=4cm,},
+%		level 3/.style = {sibling distance = 1.5cm, level distance=5cm, fill=yellow}
+%		]
+%		
+%		\node[draw, rectangle, double] (root) {} [grow=right]
+%		child {
+%			node[draw, rectangle, double] (a) { a }
+%				child[cyan] {
+%					node[black, draw, rectangle, double] (ab) {a -- b}
+%					child[cyan] {
+%						node[black, draw, rectangle, double] (abc) {a -- b -- c}
+%						edge from parent node[below, draw=none] {.insert(2, "c")}
+%					}
+%					child[black] {
+%						node[black, draw, rectangle, double] (acb) {a -- c -- b}
+%						edge from parent node[below, draw=none] {.insert(1, "c")}
+%					}
+%					child[orange] {
+%						node[black, draw, rectangle, double] (app23) {c -- a -- b}
+%						edge from parent node[below, draw=none] {.insert(0, "c")}
+%					}
+%					edge from parent node[below, draw=none] {.insert(1, "b")}
+%				} 
+%				child[orange] {
+%					node[black, draw, rectangle, double] (p1) {b -- a}
+%					child[cyan] {
+%						node[black, draw, rectangle, double] (p11) {b -- a -- c}
+%						edge from parent node[below, draw=none] {.insert(2, "c")}
+%					}
+%					child[black] {
+%						node[black, draw, rectangle, double] (p12) {b -- c -- a}
+%						edge from parent node[above, draw=none] {.insert(1, "c")}
+%					}
+%					child[orange] {
+%						node[black, draw, rectangle, double] (p12) {c -- b -- a}
+%						edge from parent node[above, draw=none] {.insert(0, "c")}
+%					}
+%					edge from parent node[below, draw=none] {.insert(0, "b")}
+%				}
+%			edge from parent node[above, draw=none] {.insert(0,"a")}
+%		}
+%		;
+%		
+%	\end{tikzpicture}
+%	\caption{Importance de l'ordre d'insertion d'éléments dans une liste}
+%\end{figure}
+
+\begin{figure}[h]
+	\centering
+	\begin{tikzpicture}[
+			%every rectangle node/.style= {draw},
+			nodebox/.style = {draw, align = center},
+			%node distance = 2.2cm
+			every rectangle node/.style={minimum height = 1em, minimum width = 1em}
+		]
+		\draw node[] (begin) {} ;
+		\begin{scope}[name prefix=listevide-]
+			\draw
+				node[rectangle, double, draw, minimum height = 0.5cm, minimum width = 0.5cm, right=of begin] (liste) {}
+			;
+		\end{scope}\draw[->] (begin) -> (listevide-liste) node [midway, above, font=\tiny\ttfamily] (op2) {List()};
+		
+		
+		\begin{scope}[name prefix=liste1-]
+			\draw
+			node[rectangle, draw, right=1.7cm of listevide-liste] (i0) { 0 }
+			
+			node[draw, rectangle, double, fit = (i0)] (liste) {}
+			;
+		\end{scope}
+		\draw[->] (listevide-liste) -> (liste1-liste) node [midway, above, font=\tiny\ttfamily] (op1) {.insert(0,0)};
+		
+		\begin{scope}[name prefix=liste2-]
+			\draw
+			node[rectangle, draw, right=1.7cm of liste1-liste] (i0) { 0 }
+			node[rectangle, draw, right=0.5em of i0] (i1) { 1 }
+			(i0) -- (i1)
+			
+			node[draw, rectangle, double, fit = (i0) (i1)] (liste) {}
+			;
+		\end{scope}
+		\draw[->] (liste1-liste) -> (liste2-liste) node [midway, above, font=\tiny\ttfamily] (op2) {.insert(1,1)};
+		
+		\begin{scope}[name prefix=liste3-]
+			\draw
+			node[rectangle, draw, right=1.7cm of liste2-liste] (i0) { 9 }
+			node[rectangle, draw, right=0.5em of i0] (i1) { 1 }
+			node[rectangle, draw, right=0.5em of i1] (i2) { 0 }
+			(i0) -- (i1) -- (i2)
+			
+			node[draw, rectangle, double, fit = (i0) (i1) (i2)] (liste) {}
+			;
+		\end{scope}
+		\draw[->] (liste2-liste) -> (liste3-liste) node [midway, above, font=\tiny\ttfamily] (op1) {.insert(0,9)};
+	\end{tikzpicture}
+	\begin{tikzpicture}[
+		%every rectangle node/.style= {draw},
+		nodebox/.style = {draw, align = center},
+		%node distance = 2.2cm
+		every rectangle node/.style={minimum height = 1.5em, minimum width = 1.5em}
+		]
+		\draw node[] (begin) {} ;
+		
+		\begin{scope}[name prefix=listevide-]
+		\draw
+			node[rectangle, double, draw, minimum height = 0.5cm, minimum width = 0.5cm, right=of begin] (liste) {}
+		;
+		\draw[->] (begin) -> (liste) node [midway, above, font=\tiny\ttfamily] (op2) {List()};
+		\end{scope}
+		
+		
+		\begin{scope}[name prefix=liste1-]
+		\draw
+			node[rectangle, draw, right=1.7cm of listevide-liste] (i0) {  }
+			
+			node[draw, rectangle, double, fit = (i0)] (liste) {}
+		;
+		\draw[->] (listevide-liste) -> (liste) node [midway, above, font=\tiny\ttfamily] () {.insert(0,0)};
+		\end{scope}
+		
+		\begin{scope}[name prefix=liste2-]
+		\draw
+			node[rectangle, draw, right=1.8cm of liste1-liste] (i0) {  }
+			node[rectangle, draw, right=0.5em of i0] (i1) {  }
+			(i0) -- (i1)
+			
+			node[draw, rectangle, double, fit = (i0) (i1)] (liste) {}
+			child {
+				node[circle, draw, double, minimum width = 2em] () { 0 }
+				edge from parent node[midway, right, draw=none, font=\tiny\ttfamily] () {[1]}
+			}
+		;
+		\draw[->] (liste1-liste) -> (liste) node [midway, above, font=\tiny\ttfamily] () {.insert(0,"b")};
+		\end{scope}
+		
+		\begin{scope}[name prefix=liste3-]
+		\draw
+			node[rectangle, draw, right=1.7cm of liste2-liste] (i0) {  }
+			node[rectangle, draw, right=0.5em of i0] (i1) {  }
+			node[rectangle, draw, right=0.5em of i1] (i2) {  }
+			(i0) -- (i1) -- (i2)
+			
+			node[draw, rectangle, double, fit = (i0) (i1) (i2)] (liste) {}
+			child {
+				node[circle, draw, double, minimum width = 2em] () {  }
+				edge from parent node[midway, left, draw=none, font=\tiny\ttfamily] () {[0]}
+			}
+			child {
+				node[circle, draw, double, minimum width = 2em] () { 5 }
+				edge from parent node[midway, right, draw=none, font=\tiny\ttfamily] () {[1]}
+			}
+		;
+		\draw[->] (liste2-liste) -> (liste) node [midway, above, font=\tiny\ttfamily] () {.insert(1,5)};
+		\end{scope}
+		
+		
+		\begin{scope}[name prefix=liste4-]
+		\draw
+			node[rectangle, draw, right=2cm of liste3-liste] (i0) { "b" }
+			node[rectangle, draw, right=0.5em of i0] (i1) { 5 }
+			node[rectangle, draw, right=0.5em of i1] (i2) { 0 }
+			node[rectangle, draw, right=0.5em of i2] (i3) { 2 }
+			(i0) -- (i1) -- (i2) -- (i3)
+			
+			node[draw, rectangle, double, fit = (i0) (i1) (i2) (i3)] (liste) {}
+			child {
+				node[circle, draw, double, minimum width = 2em] () {  }
+				edge from parent node[midway, left, draw=none, font=\tiny\ttfamily] () {[0]}
+			}
+			child {
+				node[circle, draw, double, minimum width = 2em] () {  }
+				edge from parent node[midway, right, draw=none, font=\tiny\ttfamily] () {[3]}
+			}
+		;
+		\draw[->] (liste3-liste) -> (liste) node [midway, above, font=\tiny\ttfamily] (op1) {.insert(  ,  )};
+		\end{scope}
+	\end{tikzpicture}
+	\caption{Construction d'une liste quelconque}
+\end{figure}
+
+\begin{tcolorbox}[colbacktitle=BrickRed, title=Remarque]
+	On se limitera aux 6 instructions données ci-dessus pour ce chapitre de cours.
+\end{tcolorbox}
+
+\subsection{Synthèse}
+
+La liste est une structure de longueur \textbf{variable}, qui permet un ajout, une suppression, un consultation et une modification de valeur en temps \textit{linéaire} ($O(n)$)
+
+\clearpage
+\subsection{Exercices}
+
+\paragraph{Compréhenssion} Remplir les commentaires pour indiquer l'état de la mémoire au cours de l'exécution du programme
+\begin{lstlisting}[language=Python]
+# Initialisation
+maListe = Liste()                       # | |
+maListe.ajouter(0, 3)                   # | 3 |
+maListe.ajouter(0, 2)                   # | 2 | 3 |
+maListe.ajouter(2, 4)                   # |   |   |   |
+maListe.ajouter(0, 0)                   # |   |   |   |   |
+maListe.ajouter(1, 1)                   # |   |   |   |   |   |
+# Traitement
+maDeuxiemeListe = Liste()
+for _ in range(len(maListe)):          # La boucle est parcourue    fois
+    valeur = maListe.retirer(0)
+    print(valeur, end=", ")            #  ,  ,  ,  ,  ,
+    maDeuxiemeListe.ajouter(len(maDeuxiemeListe), valeur)
+
+maDeuxiemeListe                        # >>> |   |   |   |   |   |
+\end{lstlisting}
+
+\paragraph{Somme d'entiers} Étant donné une liste \textit{l} d'entiers, écrire une fonction Python \textbf{itérative} calculant la somme des éléments de la liste.
+%\begin{verbatim}
+%def somme(l: list):
+%	s = 0
+%	for i in l:
+%		s += i
+%	return s
+%\end{verbatim}
+\begin{verbatim}
+def somme(l: list) -> int:
+
+
+
+
+\end{verbatim}
+Quelle est sa complexité ?
+
+\paragraph{Calcul de la longueur d'une liste} Étant donné une liste quelconque, écrire une fonction Python \textbf{récursive} calculant la longueur de la liste
+%\begin{verbatim}
+%def longueur_liste(l: list):
+%	if l == liste_vide():
+%		return 0
+%	else:
+%		v = l.pop()
+%		length = 1 + longueur_liste(l)
+%		l.insert(0, v)
+%		return length
+%\end{verbatim}
+\begin{verbatim}
+def longueur_liste(l: list):
+
+
+
+
+
+
+
+\end{verbatim}
+Quelle est sa complexité ?
+
+
+%\begin{figure}[h]
+%	\centering
+%\begin{verbatim}
+%def somme(maListe):
+%	resultat = 0                     # O(1), ignorée (en dehors d'une boucle)
+%	n = len(maListe)                 # O(1), ignorée (en dehors d'une boucle)
+%	for i in range(n):               # multiplie par n la complexité du code dans la boucle
+%		resultat += maListe[i]       # O(1)
+%		
+%	return resultat                  # O(1)
+%# La fonction a donc une complexité de O(n)
+%
+%def foo():
+%	print("Salut !") # O(1)
+%\end{verbatim}
+%\caption{Fonction de complexité dépendant d'une variable}
+%\end{figure}
+
+%\begin{verbatim}
+%maListe = List()
+%maListe.append(0)
+%maListe.append(1)
+%maListe.insert(0, 9)   # Equivalent à .push
+%\end{verbatim}
+
+%\subsection{Synthèse}
+
+%\begin{table}[h]
+%	\centering
+%	\begin{tabular}{| l | c | c |}
+%		\hline
+%		Instruction & Description & Coût temporel\\
+%		\hline
+%		List() & Constructeur & Constant ($O(1)$)\\
+%		li.is\_empty() & Renvoie \textit{True} si la liste est vide, \textit{False} sinon & Constant ($O(1)$)\\
+%		\hline
+%		li.push(index, value) & Pour ajouter une cellule à l'indice donné de la liste & Indice ($O(index)$)\\
+%		li.pop(index) & Pour supprimer la cellule spécifiée de la liste & Indice ($O(index)$)\\
+%		\hline
+%	\end{tabular}
+%	\caption{Opérations  sur les listes}
+%\end{table}
+
+%\paragraph{Exemple}\begin{verbatim}
+%maListe = List()                  # --
+%maListe.push_back( "")            # - "" -
+%maListe.push_back("a")            # - "" - "a" -
+%maListe.push_back("b")            # - "" - "a" - "b" -
+%maListe.push_back("c")            # - "" - "a" - "b" - "c" -
+%maListe == ["", "a", "b", "c"]    # >>> True
+%\end{verbatim}
+
+%\paragraph{Abstraction}\footnote{Généralisation} En théorie, le type liste n'a besoin que de quelques méthodes :
+%\begin{table}[h]
+%	\centering
+%	\begin{tabular}{| l | c | c |}
+%		\hline
+%		Instruction & Description & Coût temporel\\
+%		\hline
+%		li = List() & Renvoie la liste vide & Constant ($O(1)$)\\
+%		li.is\_empty() & Renvoie \textit{True} si la liste est vide, \textit{False} sinon & Constant ($O(1)$)\\
+%		\hline
+%		li.push(index, value) & Pour ajouter une cellule à l'indice donné de la liste & Indice ($O(index)$)\\
+%		li.pop(index) & Pour supprimer la cellule spécifiée de la liste & Indice ($O(index)$)\\
+%		\hline
+%	\end{tabular}
+%	\caption{Méthodes de base sur les listes}
+%\end{table}
+
+%\paragraph{Implémentation Python}Mais en pratique, il en a beaucoup plus que ça et certaines ne sont pas des méthodes, mais des opérateurs (\textit{concaténation, affectation, suppression, itération, et.c.}). Cependant, toutes les méthodes restantes peuvent être construites à partir des opérations décrite dans le tableau ci-dessus.
+

@@ -1,0 +1,70 @@
+\section{Files} \label{sec:queues}
+
+\subsection{Principe} La \textbf{file vide} est \textit{la} file à partir de laquelle \textit{toutes} les autres \textit{files} sont construites. Pour créer d'autres files, on \textit{ajoute} un nouvel élément \textbf{à la fin} d'une pile existante.
+
+\textbf{TODO: Add illustration}
+
+\paragraph{First In, First Out} (FIFO) Dans une file, le premier élément ajouté (\textit{first in}) est aussi le premier supprimé (\textit{first out}) ; les éléments sont supprimés dans l'ordre de leur arrivée.
+
+\subsection{Méthodes}
+
+\paragraph{}En théorie, le type file n'a besoin que de quelques méthodes :
+\begin{table}[h]
+\centering
+\begin{tabular}{| c | l | c |}
+\hline
+	Nom & Instruction & Description\\
+\hline
+	Constructeur & fi = File() & Renvoie la file vide\\
+	Prédicat vide & fi.est\_vide() & Renvoie si la file est vide ou non\\
+\hline
+	Enfilement & fi.enfiler(v) & Ajoute \textit{v} à la fin de la file\\
+	Défilement & fi.defiler() & Supprime et renvoie le premier élément de la file\\
+\hline
+\end{tabular}
+\caption{Méthodes de base sur les files}
+\end{table}
+
+\clearpage\subsection{Exercices}
+
+\subsubsection*{Suppression d'un élément par indice}
+%\begin{verbatim}
+%def del_file(p_file: File, p_indice: int):
+%    if p_indice == 0:
+%        p_file.defiler()
+%    else:
+%        v = p_file.defiler()
+%        del_file(p_file, p_indice -1)
+%        p_file.enfiler(v)
+%\end{verbatim}
+\begin{verbatim}
+def supprime_dans_file(p_file: File, p_indice: int) -> None:
+
+
+
+
+
+
+\end{verbatim}
+
+\subsubsection*{Concaténation de deux files}
+%\begin{verbatim}
+%def concat_files(p_file_1: File, p_file_2: File) -> None:
+%	if p_file_2 == File():
+%		return p_file_1
+%	else:
+%		(v, f2) = p_file_2.defiler()
+%		f1 = p_file_1.enfiler(v)
+%		return concat_files(f1, f2)
+%\end{verbatim}
+\begin{verbatim}
+def concat_files(p_file_1: File, p_file_2: File) -> None:
+
+
+
+
+
+
+\end{verbatim}
+
+\subsubsection*{Recherche d'un élément par valeur}
