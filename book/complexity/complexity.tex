@@ -12,7 +12,7 @@ Temps théorique en nombre d'instructions qu'un algorithme (et non pas un progra
 def somme(liste_entiers: list) -> int:
 	resultat_somme = 0					# O(1)
 	for nombre in liste_entiers:		# len(liste_entiers) iterations
-		resultat_somme += nombre		# O(1)
+		resultat_somme += nombre		# O(1) par boucle (len(liste_entiers) au total)
 	return resultat_somme				# O(1)
 \end{lstlisting}
 
@@ -24,11 +24,9 @@ def somme(liste_entiers: list) -> int:
 	\item On note donc $O(somme)$ comme égal à $O(len(liste\_entiers))$
 \end{itemize}
 
-\paragraph{Les grandes classes de complexité}\begin{itemize}\item $O(1)$ Temps constant\item $O(log_b n)$ Temps logarithmique en $n$ ($log_bn$ divisions de $n$ par $b$)\item $O(n)$ Temps linéaire en $n$\item $O(n^k)$ Temps quadratique en $n$\item $O(k^n)$ Temps exponentiel en $n$\end{itemize}
+%\paragraph{Les grandes classes de complexité}\begin{itemize}\item $O(1)$ Temps constant\item $O(log_b n)$ Temps logarithmique en $n$ ($log_bn$ divisions de $n$ par $b$)\item $O(n)$ Temps linéaire en $n$\item $O(n^k)$ Temps quadratique en $n$\item $O(k^n)$ Temps exponentiel en $n$\end{itemize}
 
 \clearpage\section{Exercices}
-
-Donner les complexités des fonctions suivantes selon de la longueur de la liste en argument (pour simplifier, on pourra noter $len(une\_liste) = n$)
 
 \subsection*{Prédicat sur une liste}%\footnote{Fonction retournant un booléen, fonction répondant à une question}
 
@@ -42,58 +40,127 @@ Donner les complexités des fonctions suivantes selon de la longueur de la liste
 %\end{lstlisting}
 \begin{lstlisting}[language=Python]
 def est_triee(p_liste: list) -> bool:
-	n = len(p_liste)              # O(1)
-	while not (n == 0):           # ___ iterations de la boucle au pire
-		n -= 1                                      # O(1)
-		if not (p_liste[0] <= p_liste[1]):          # 
-			return False                              #
-	return True                   # 
+	n = len(p_liste)              # O(  )
+	i = n                         # O(  )
+	while not (i == 0):           # ___ iterations de la boucle au pire
+		i -= 1                                      # O(  )
+		if not (p_liste[i] <= p_liste[i +1]):       # O(  )
+			return False                              # O(  )
+	return True                   # O(  )
+\end{lstlisting}
+\paragraph{} Donner la complexité de la fonction $est\_triee$.
+
+\subsection*{Tri par sélection}
+\begin{lstlisting}[language=Python, caption={Tri par sélection - recherche du minimum}]
+def indice_min(p_liste: list, p_debut: int, p_indice_min_retenu: int) -> int:
+	n = len(p_liste) - p_debut
+	min_retenu = p_liste[p_indice_min_retenu]
+	
+	if n == 1:
+		if min_retenu > p_liste[p_debut]:
+			return p_debut
+		else:
+			return p_indice_min_retenu
+	
+	if min_retenu > p_liste[p_debut]:
+		return indice_min(p_liste, p_debut +1, p_debut)
+	else:
+		return indice_min(p_liste, p_debut +1, p_indice_min_retenu)
 \end{lstlisting}
 
-\paragraph{}
+\begin{lstlisting}[language=Python, caption={Tri par sélection}]
+def tri_selection(p_liste: list) -> None:
+	n = len(p_liste)
+	
+	for debut_zone_non_triee in range(p_liste):
+		indice_min_non_trie = indice_min(p_liste, debut_zone_non_triee, debut_zone_non_triee)
+		
+		min_non_trie = p_list[indice_min_non_trie]
+		element_non_trie = p_liste[debut_zone_non_triee]
+		
+		p_liste[debut_zone_non_triee] = min_non_trie
+		p_liste[indice_min_non_trie] = element_non_trie
+\end{lstlisting}
+\paragraph{} Donner les complexités des fonctions $indice\_min$ et $tri\_selection$.
+
+\subsection*{Recherche dichotomique}
+\begin{lstlisting}[language=Python, caption={Prédicat : Présence par recherche dichotomique dans une liste triée}]
+	def contiens_dichotomique(p_liste: list, p_recherche: int) -> bool:
+	n = len(p_liste)
+	if p_liste <= 0:
+	return False
+	
+	millieu = n // 2
+	
+	if p_liste[millieu] == valeur:
+	return True
+	
+	elif p_liste[millieu] < valeur:
+	return contiens_dichotomique(p_liste[0 : millieu], p_recherche)
+	
+	else:
+	return contiens_dichotomique(p_liste[millieu +1 : n], p_recherche)
+\end{lstlisting}
+\paragraph{} Comment évolue la taille de la liste au cours des appels ? Combien d'élément sont comparés dans le pire des cas (si l'élément n'est pas dans la liste) ?
+
+%\subsection*{Tri fusion}
 %
-%\subsection{Tri par sélection}
-%
-%%\begin{lstlisting}[language=Python, caption={Prédicat : Présence par recherche dichotomique dans une liste triée}]
-%%def contiens_dichotomique(liste_triee: list, valeur: int):
-%%	n = len(liste_triee_de_taille_n)
-%%	if liste_triee_de_taille_n >= 0:
-%%		return False
-%%		
-%%	millieu = n // 2
-%%	if liste_triee_de_taille_n[millieu] == valeur:
-%%		return True
-%%	elif liste_triee_de_taille_n[millieu] < valeur:
-%%		return contiens_dichotomique(liste_triee_de_taille_n[0 : millieu], valeur)
-%%	else:
-%%		return contiens_dichotomique(liste_triee_de_taille_n[millieu +1 : n], valeur)
-%%\end{lstlisting}
-%\begin{lstlisting}[language=Python, caption={Tri par sélection}]
-%def tri_selection(p_liste: list) -> None:
-%	n = len(p_liste)
+%\begin{lstlisting}[language=Python, caption={Tri fusion, partie 1}]
+%def tri_fusion(p_liste_non_triee: list) -> list:
+%	n = len(p_liste_non_triee)
+%	if n <= 1:
+%		return p_liste_non_triee
 %	
-%	for indice_fin_liste_triee in range(0, n-2):
-%		indice_minimum_droite = indice_fin_liste_triee
-%		
-%		# La liste gauche est deja triee
-%		# On cherche le minimum de la liste droite
-%		for indice_candidat_pour_minimum in range(indice_fin_liste_triee +1, n -1):
-%			candidat_pour_minimum = p_liste[candidat_pour_minimum]
-%			
-%			if candidat_pour_minimum < p_liste[indice_minimum_droite]:
-%				# On retiens l'indice du minimum de la liste droite
-%				indice_minimum_droite = indice_candidat_pour_minimum
-%		
-%		if fin_liste_triee < indice_minimum_droite:
-%			# On place le minimum de la liste droite a la fin de la liste gauche
-%			var_temporaire = p_liste[fin_liste_triee]
-%			p_liste[fin_liste_triee] = p_liste[indice_minimum_droite]
-%			p_liste[indice_minimum_droite] = var_temporaire
+%	millieu = n // 2
+%	
+%	liste_droite = p_liste_non_triee[0 : millieu] # O(1)
+%	liste_gauche = p_liste_non_triee[millieu : n] # O(1)
+%	
+%	liste_gauche_triee = tri_fusion(liste_droite)
+%	liste_droite_triee = tri_fusion(liste_gauche)
+%	
+%	return fusion(liste_gauche_triee, liste_droite_triee)
 %\end{lstlisting}
-
-
-\subsection*{Tri fusion}
-
+%\paragraph{} En supposant $O(fusion) = O(1)$, donner la complexité de $tri\_fusion$.\paragraph{} % O(n)
+%
+%\paragraph{} Quelle est la taille de $liste\_droite$ ?
+%\begin{lstlisting}[language=Python, caption={Tri fusion, partie 2}]
+%def fusion(p_liste_triee_1: list, p_liste_triee_2: list) -> list:
+%	resultat_liste = List()
+%	
+%	while (p_liste_triee_1 != List()) and (p_liste_triee_2 != List()):
+%		if p_liste_triee_1[0] <= p_liste_triee_2[0]:
+%			resultat_liste.append(p_liste_triee_1.pop(0))
+%		else:
+%			resultat_liste.append(p_liste_triee_2.pop(0))
+%		
+%		if p_liste_triee_1 == List():
+%			return resultat_liste + p_liste_triee_2
+%		else:
+%			return resultat_liste + p_liste_triee_1
+%\end{lstlisting}
+%\clearpage\begin{lstlisting}[language=Python, caption={Tri fusion, partie 2}]
+%def fusion(p_liste_triee_1: list, p_liste_triee_2: list) -> list:
+%	if p_liste_triee_1 == []: # O(1)
+%		return p_liste_triee_2 # O(1)
+%	elif p_liste_triee_2 == []: # O(1)
+%		return p_liste_triee_1 # O(1)
+%	
+%	a, reste_1 = p_liste_triee_1[0], p_liste_triee_1[1:] # O(1)
+%	b, reste_2 = p_liste_triee_2[0], p_liste_triee_2[1:] # O(1)
+%	
+%	if a < b:
+%		resultat = fusion(reste_1, p_liste_triee_2)
+%		resultat.insert(0, a) # O(1)
+%		return resultat # O(1)
+%	else:
+%		resultat = fusion(reste_2, p_liste_triee_1)
+%		resultat.insert(0, b) # O(1)
+%		return resultat # O(1)
+%\end{lstlisting}
+%\paragraph{}Donner la complexité de la fonction suivante en fonction de $n_1$ et $n_2$, les longueurs des listes $p\_liste\_triee\_1$ et $p\_liste\_triee\_2$.\paragraph{}
+%
+%\paragraph{} Maintenant, quelle est la complexité de $tri\_fusion$ si l'on considère $O(fusion(liste_1, liste_2)) = O(n_1 + n_2)$ ?\paragraph{}
 %\begin{lstlisting}[language=Python, caption={Tri rapide}]
 %def tri_rapide(p_liste_sujete: list) -> list:
 %	n = len(p_liste_sujete)
@@ -121,40 +188,6 @@ def est_triee(p_liste: list) -> bool:
 %	
 %\end{lstlisting}
 
-\begin{lstlisting}[language=Python, caption={Tri fusion, partie 1}]
-def fusion(p_liste_triee_1: list, p_liste_triee_2: list) -> list:
-	resultat_liste = List()
-	
-	while (p_liste_triee_1 != List()) and (p_liste_triee_2 != List()):
-		if p_liste_triee_1[0] <= p_liste_triee_2[0]:
-			resultat_liste.append(p_liste_triee_1.pop(0))
-		else:
-			resultat_liste.append(p_liste_triee_2.pop(0))
-			
-	if p_liste_triee_1 == List():
-		return resultat_liste + p_liste_triee_2
-	else:
-		return resultat_liste + p_liste_triee_1
-\end{lstlisting}
-\paragraph{}Donner la complexité de la fonction suivante en fonction de $n_1$ et $n_2$, les longueurs des listes $p\_liste\_triee\_1$ et $p\_liste\_triee\_2$.\paragraph{}
-
-\clearpage\begin{lstlisting}[language=Python, caption={Tri fusion, partie 2}]
-def tri_fusion(p_liste_non_triee: list) -> list:
-	n = len(p_liste_non_triee)
-	if n <= 1:
-		return p_liste_non_triee
-	
-	millieu = n // 2
-	
-	# Note : Les slices (liste[i:j]) font une recopie (O(j-i)), on considere ici que leur complexite est O(1)
-	liste_gauche = tri_fusion(p_liste_non_triee[0 : millieu])
-	liste_droite = tri_fusion(p_liste_non_triee[millieu : n])
-	
-	return fusion(liste_gauche, liste_droite)
-\end{lstlisting}
-\paragraph{} En supposant $O(fusion) = O(1)$, donner la complexité de $tri\_fusion$.\paragraph{}
-
-\paragraph{} Maintenant, quelle est la complexité de $tri\_fusion$ si l'on considère $O(fusion) = O(n_1 + n_2)$ ?\paragraph{}
 
 
 \clearpage\subsection*{Arbres de recherche}
@@ -167,12 +200,12 @@ class ArbreBinaireDeRecherche:
 		valeur: int,
 		enfant_gauche: ArbreBinaireDeRecherche | None = None,
 		enfant_droite: ArbreBinaireDeRecherche | None = None
-	): ...
-	def fils_gauche(self) -> ArbreBinaireDeRecherche | None: ...
-	def fils_droit(self) -> ArbreBinaireDeRecherche | None: ...
-	def valeur(self) -> int: ...
+	): ... # O(1)
+	def fils_gauche(self) -> ArbreBinaireDeRecherche | None: ... # O(1)
+	def fils_droit(self) -> ArbreBinaireDeRecherche | None: ... # O(1)
+	def valeur(self) -> int: ... # O(1)
 \end{lstlisting}
-Écrire une fonction \textbf{récursive} de recherche $recherche\_arbre$ qui prends en argument un arbre $p\_arbre$ et une valeur $p\_rechcerche$ et retourne l'arbre ayant pour valeur de nœud l'entier $p\_recherche$.\linebreak Cette fonction doit avoir une complexité de $O(log_2(taille(p\_arbre)))$, c'est-à-dire que pour un arbre de $16$ nœuds, on n'en parcours que $16\div2\div2\div2\div2$ nœuds, soit $4$ nœuds parcourus.
+Écrire une fonction \textbf{récursive} de recherche $recherche\_arbre$ qui prends en argument un arbre $p\_arbre$ et une valeur $p\_rechcerche$ et retourne l'arbre ayant pour valeur de nœud l'entier $p\_recherche$.\linebreak Cette fonction doit avoir une complexité de $O(log_2(taille(p\_arbre)))$, c'est-à-dire que pour un arbre de $16$ nœuds, on ne parcours que $4$ nœuds (parce que $16 = 2^4$).
 
 %\begin{verbatim}def recherche_arbre(
 %	p_arbre: ArbreBinaireDeRecherche | None,
@@ -195,7 +228,7 @@ class ArbreBinaireDeRecherche:
 \begin{verbatim}def recherche_arbre(
 	p_arbre: ArbreBinaireDeRecherche | None,
 	p_recherche: int
-) -> ArbreBinaireDeRecherche:
+) -> bool:
 
 
 
@@ -210,3 +243,7 @@ class ArbreBinaireDeRecherche:
 
 
 \end{verbatim}
+
+\begin{tcolorbox}[title=Aide, colbacktitle=spurce]
+Quand l'on écrit une fonction ou méthode récursive, on commence toujours par le ou les \textit{\textbf{cas terminaux}}, ou cas de \textbf{base}, c'est-à-dire tous les cas où l'on ne fera pas d'appel récursif, les cas où la fonction se termine. En l'occurrence, ces cas sont : \textit{l'arbre est vide} et \textit{l'arbre a la valeur recherchée comme racine}.
+\end{tcolorbox}

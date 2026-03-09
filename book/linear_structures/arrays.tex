@@ -8,8 +8,6 @@
 
 \subsection{Principe}
 
-Contrairement à une \textit{liste}, les tableaux possèdent une taille \textbf{fixe} ; On ne peut \textbf{pas les rallonger}, \textbf{ni les raccourcir} , toutes les cellules sont créées à l'avance et contiennent la même valeur à la création.
-
 \paragraph{Opérations} \begin{itemize}
 	\item \textbf{Tableau(n, val\_init)} ($O(1)$) Crée un tableau de taille \textit{n} avec toutes les cases valant \textit{val\_init} ;
 	\item \textbf{monTableau.get(i)} ($O(1)$) Renvoie la valeur stockée à l'indice \textit{i} ;
@@ -184,6 +182,8 @@ Contrairement à une \textit{liste}, les tableaux possèdent une taille \textbf{
 
 %\paragraph{Remarque} D'autres méthodes existent en réalité, mais toutes sont construites à partir des 3 décrites dans le tableau ci-dessus.
 
+\subsection{Synthèse} Contrairement à une \textit{liste}, les tableaux possèdent une taille \textbf{fixe} ; On ne peut \textbf{pas les rallonger}, \textbf{ni les raccourcir}, toutes les cellules sont créées à l'avance et contiennent la même valeur à la création.
+
 \clearpage
 \subsection{Exercices}
 
@@ -205,7 +205,7 @@ tab.set( , "o")                            # [ "h",  "e", "l",  0 , "o"]
 tab.set(3,    )                            # [ "h",  "e", "l", "l", "o"]
 \end{lstlisting}
 
-\paragraph{Calcul de longueur} Peut-on calculer la longueur d'un tableau ? En as-ton besoin ?
+\paragraph{Calcul de longueur} Peut-on calculer la longueur d'un tableau ? En as-ton besoin ? Pourquoi ?
 \paragraph{}
 
 \subsubsection*{Somme des entiers}  Écrire une fonction Python, qui à partir d'un tableau d'entiers et de sa taille, calcule la somme de son contenu. Quelles sont leurs complexités ?

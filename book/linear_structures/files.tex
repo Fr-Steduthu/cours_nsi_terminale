@@ -6,28 +6,30 @@
 
 \paragraph{First In, First Out} (FIFO) Dans une file, le premier élément ajouté (\textit{first in}) est aussi le premier supprimé (\textit{first out}) ; les éléments sont supprimés dans l'ordre de leur arrivée.
 
-\subsection{Méthodes}
+%\subsection{Méthodes}
+%
+%\paragraph{}En théorie, le type file n'a besoin que de quelques méthodes :
+%\begin{table}[h]
+%\centering
+%\begin{tabular}{| c | l | c |}
+%\hline
+%	Nom & Instruction & Description\\
+%\hline
+%	Constructeur & fi = File() & Renvoie la file vide\\
+%	Prédicat vide & fi.est\_vide() & Renvoie si la file est vide ou non\\
+%\hline
+%	Enfilement & fi.enfiler(v) & Ajoute \textit{v} à la fin de la file\\
+%	Défilement & fi.defiler() & Supprime et renvoie le premier élément de la file\\
+%\hline
+%\end{tabular}
+%\caption{Méthodes de base sur les files}
+%\end{table}
 
-\paragraph{}En théorie, le type file n'a besoin que de quelques méthodes :
-\begin{table}[h]
-\centering
-\begin{tabular}{| c | l | c |}
-\hline
-	Nom & Instruction & Description\\
-\hline
-	Constructeur & fi = File() & Renvoie la file vide\\
-	Prédicat vide & fi.est\_vide() & Renvoie si la file est vide ou non\\
-\hline
-	Enfilement & fi.enfiler(v) & Ajoute \textit{v} à la fin de la file\\
-	Défilement & fi.defiler() & Supprime et renvoie le premier élément de la file\\
-\hline
-\end{tabular}
-\caption{Méthodes de base sur les files}
-\end{table}
+\subsection{Synthèse} Le type \textit{File} est de longueur \textbf{variable} mais plus rapide que les listes en ne permettant d'accéder que à son \textbf{premier élément}. L'ordre des valeurs dans la file diffère de celui d'une pile, puisque les \textbf{ajouts se font en fin de file} (\textit{First in, First Out}).
 
 \clearpage\subsection{Exercices}
 
-\subsubsection*{Suppression d'un élément par indice}
+\subsubsection*{Suppression d'un élément par indice} Écrire une fonction $supprime\_dans\_file$ prenant une file $p\_file$ et un indice $p\_indice$ comme argument et surprime l'élément correspondant. L'ordre des valeurs dans la file doit rester inchangé. Quelle est la complexité de la fonction que vous venez d'écrire ?
 %\begin{verbatim}
 %def del_file(p_file: File, p_indice: int):
 %    if p_indice == 0:
@@ -47,9 +49,9 @@ def supprime_dans_file(p_file: File, p_indice: int) -> None:
 
 \end{verbatim}
 
-\subsubsection*{Concaténation de deux files}
+\subsubsection*{Concaténation de deux files} Écrire une fonction $concat\_files$ prenant en argument deux files $p\_file\_1$ et $p\_file\_2$ et qui place la seconde à la fin de la première. Quelle est la complexité de la fonction que vous avez écrite ?
 %\begin{verbatim}
-%def concat_files(p_file_1: File, p_file_2: File) -> None:
+%def concat_files(p_file_1: File, p_file_2: File) -> File:
 %	if p_file_2 == File():
 %		return p_file_1
 %	else:
@@ -58,7 +60,7 @@ def supprime_dans_file(p_file: File, p_indice: int) -> None:
 %		return concat_files(f1, f2)
 %\end{verbatim}
 \begin{verbatim}
-def concat_files(p_file_1: File, p_file_2: File) -> None:
+def concat_files(p_file_1: File, p_file_2: File) -> File:
 
 
 
@@ -68,3 +70,25 @@ def concat_files(p_file_1: File, p_file_2: File) -> None:
 \end{verbatim}
 
 \subsubsection*{Recherche d'un élément par valeur}
+%\begin{verbatim}
+%def contiens_file(p_file: File, p_recherche: int) -> bool:
+%	if p_recher.est_vide():
+%		return False
+%		
+%	tete = p_file.defiler()
+%	if p_recherche == tete:
+%		return True
+%	
+%	return contiens_file(p_file, p_recherche)
+%\end{verbatim}
+\begin{verbatim}
+def contiens_file(p_file: File, p_recherche: int) -> bool:
+
+
+
+
+
+
+
+
+\end{verbatim}

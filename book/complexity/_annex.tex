@@ -1,0 +1,25 @@
+\section{Complexité}
+\subsection{Exercices}
+\subsubsection*{Arbres de recherche}
+
+On commence par décrire les 4 cas possibles :
+\begin{itemize}
+	\item Le cas où la valeur (\textit{p\_recherche}) n'est pas trouvée
+	\item Le cas où la valeur (\textit{p\_recherche}) est trouvée
+	\item Le cas où la valeur se trouve dans le sous-arbre gauche
+	\item Le cas où la valeur se trouve dans le sous-arbre droit
+\end{itemize}
+\begin{algorithm}
+	\caption{Algorithme de recherche dans un arbre binaire}
+	\label{alg:c_abr}
+	\begin{algorithmic}
+		\If{$p\_arbre$ est l'arbre vide} \Comment{$p\_arbre = \emptyset$}
+			\State \Return $False$
+		\ElsIf{$p\_arbre$ est l'arbre que l'on cherche} \Comment{$p\_arbre.valeur() = p\_recherche$}
+			\State \Return $True$
+		\ElsIf{$p\_recherche$ se trouve dans le fils gauche}
+			\State \Return $algo1(p\_recherche.fils\_gauche()))$
+		\EndIf
+	\end{algorithmic}
+	
+\end{algorithm}
